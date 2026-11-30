@@ -1,17 +1,31 @@
-import { Component } from "../ecs";
+import {UIComponent} from "@/lib2/uiecs/component.js";
 
-export const Animate = Component({
+export const Animate = UIComponent({
     schema: animators => ({
         animators: new Map(Object.entries(animators)),
         get(tag) {
             return this.animators.get(tag);
         }
-    }), tag: 'animate'
+    }),
+    tag: 'animate'
 });
 
 export class NumberAnimate {
     constructor(value) {
         this.value = value;
+
+        this.start = null;
+        this.delta = null;
+        this.progress = 0;
+
+        this.duration = null;
+        this.starttime = null;
+
+        this.timing = time => time;
+        this.post = null;
+        this.run = false;
+
+        this.timeout = null;
     }
 
     to({
@@ -25,7 +39,7 @@ export class NumberAnimate {
 
         pre,
         post
-    }) {
+       }) {
         this.stop();
         this.timeout = setTimeout(() => {
             this.start = from;
@@ -47,9 +61,9 @@ export class NumberAnimate {
         this.run = false;
     }
 
-    update(time, delta) {
+    update(delta) {
         if (this.run) {
-            this.progress = (time - this.starttime) / this.duration;
+            this.progress = (performance.now() - this.starttime) / this.duration;
             if (this.progress > 1) {
                 this.progress = 1;
             }
@@ -64,16 +78,15 @@ export class NumberAnimate {
 }
 
 export class AnimateSystem {
-    constructor() {
+    constructor(value) {
         this.id = 'animate-system';
     }
 
-    match(e) {
-        return e.has('animate');
-    }
-
-    process(entity, time, delta) {
-        entity.animate.animators
-            .forEach(value => value.update(time, delta));
+    update(engine, delta) {
+        engine.pool.forEach(entity => {
+            if (entity.has('animate')) {
+                entity.animate.animators.forEach(animator => animator.update(delta));
+            }
+        });
     }
 }

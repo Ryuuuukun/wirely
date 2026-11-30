@@ -4,7 +4,7 @@ const routes = [
     {
         path: '/',
         name: 'Editor',
-        component: () => import('@/pages/EditorPage.vue')
+        component: () => import('@/pages/Editor.vue')
     }
 ];
 
