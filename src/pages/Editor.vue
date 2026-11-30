@@ -10,7 +10,6 @@ import {MinimizeSquare2Icon} from "@solar-icons/vue/bold/minimize-square-2";
 import {DisketteIcon} from "@solar-icons/vue/bold/diskette";
 import {PenIcon} from '@solar-icons/vue/bold/pen';
 import {CursorIcon} from '@solar-icons/vue/bold/cursor';
-import {Button, Switch} from "@/lib2/element.js";
 
 import {Elements} from "@/composable/useElements.js";
 import {convertCoordinates} from "@/lib2/uiecs/systems/event.js";
@@ -132,6 +131,9 @@ function onResizeWindow() {
     if (wirely.value) {
         wirely.value.ui.engine.context.transform.scale = (scale.value / 100) * dpr.value;
     }
+
+    canvas.style.width = `${window.innerWidth}px`;
+    canvas.style.height = `${window.innerHeight}px`;
 }
 
 const isWindowMove = ref(false);
