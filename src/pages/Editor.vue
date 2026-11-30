@@ -126,14 +126,22 @@ function onAddElement(element, x, y) {
 function onResizeWindow() {
     if (!canvas.value) return;
 
-    canvas.value.width = Math.floor(window.innerWidth * dpr.value);
-    canvas.value.height = Math.floor(window.innerHeight * dpr.value);
-    if (wirely.value) {
-        wirely.value.ui.engine.context.transform.scale = (scale.value / 100) * dpr.value;
-    }
+    dpr.value = window.devicePixelRatio || 1;
 
-    canvas.value.style.width = `${window.innerWidth}px`;
-    canvas.value.style.height = `${window.innerHeight}px`;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    canvas.value.width = Math.floor(width * dpr.value);
+    canvas.value.height = Math.floor(height * dpr.value);
+
+    canvas.value.style.width = `${width}px`;
+    canvas.value.style.height = `${height}px`;
+
+    wirely.value.ui.setCanvasScale(
+        (scale.value / 100) * dpr.value,
+        (width * dpr.value) / 2,
+        (height * dpr.value) / 2
+    );
 }
 
 const isWindowMove = ref(false);
@@ -249,8 +257,8 @@ function onWheel(event) {
     <div class="toolbar toolbar--scale">
         <n-input-number
             v-model:value="scale"
-            :min="MIN_SCALE * dpr"
-            :max="MAX_SCALE * dpr"
+            :min="MIN_SCALE"
+            :max="MAX_SCALE"
             :format="val => val + '%'"
             :parse="val => Number.parseInt(val)"
             :step="SCALE_STEP"
