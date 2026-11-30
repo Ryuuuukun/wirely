@@ -45,7 +45,7 @@ watch(currentMode, value => value?.callback());
 
 const currentElement = ref(null);
 
-const dpr = ref(window.devicePixelRatio || 1);
+const dpr = ref(1); // disable dpr
 const scale = ref(100);
 const { pause, resume } = watch(scale, value => {
     if (value !== undefined) wirely.value.ui.engine.context.transform.scale = value / 100 * dpr.value;
@@ -126,7 +126,7 @@ function onAddElement(element, x, y) {
 function onResizeWindow() {
     if (!canvas.value) return;
 
-    dpr.value = window.devicePixelRatio || 1;
+    dpr.value = 1; // disable dpr
 
     const width = window.innerWidth;
     const height = window.innerHeight;
