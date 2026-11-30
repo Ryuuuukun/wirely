@@ -4,7 +4,6 @@ import {Index, Meta, Parent} from "@/lib2/uiecs/engine.js";
 import {isDrag, isHover, isPressed, isSelect, Shape} from "@/lib2/uiecs/systems/event.js";
 import {Draw} from "@/lib2/uiecs/systems/draw.js";
 import {Tick} from "@/lib2/uiecs/systems/tick.js";
-import {Entity} from "@/lib/ecs.js";
 
 export const PipeStyle = {
     dotSize: 5,
