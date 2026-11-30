@@ -132,8 +132,8 @@ function onResizeWindow() {
         wirely.value.ui.engine.context.transform.scale = (scale.value / 100) * dpr.value;
     }
 
-    canvas.style.width = `${window.innerWidth}px`;
-    canvas.style.height = `${window.innerHeight}px`;
+    canvas.value.style.width = `${window.innerWidth}px`;
+    canvas.value.style.height = `${window.innerHeight}px`;
 }
 
 const isWindowMove = ref(false);
