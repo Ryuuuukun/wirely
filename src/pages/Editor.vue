@@ -62,9 +62,6 @@ onMounted(() => {
     wirely.value = new Wirely(context.value, canvas.value);
     wirely.value.launch();
 
-    wirely.value.addElement(Button(500, 500));
-    wirely.value.addElement(Switch(700, 500));
-
     document.addEventListener('keydown', event => {
         if (event.key === 'Delete') {
             wirely.value.deleteSelected();
